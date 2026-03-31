@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>இளைஞர் அணி - ஸ்ரீ பொன்னர் சங்கர் கோவில்</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;900&family=Noto+Serif+Tamil:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --saffron: #FF6B00;
+  --gold: #FFB300;
+  --crimson: #B71C1C;
+  --cream: #FFF8F0;
+  --warm-white: #FFFDF9;
+  --text: #2D1200;
+  --muted: #6B4226;
+  --border: #FFD180;
+  --success: #2E7D32;
+  --success-bg: #E8F5E9;
+}
+
+html, body { width: 100%; overflow-x: hidden; }
+
+body {
+  font-family: 'Noto Sans Tamil', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(circle at 10% 20%, rgba(255,107,0,.05) 0%, transparent 50%);
+}
+
+/* HEADER */
+.header {
+  background: linear-gradient(135deg, #B71C1C 0%, #FF6B00 55%, #FFB300 100%);
+  padding: 22px 16px 18px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content:'';
+  position:absolute;inset:0;
+  background: repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,.03) 10px,rgba(255,255,255,.03) 20px);
+}
+.header-inner { position: relative; z-index: 1; }
+.temple-icon { font-size: 40px; line-height: 1; margin-bottom: 6px; }
+.org-title {
+  font-family: 'Noto Serif Tamil', serif;
+  font-size: clamp(16px, 4.5vw, 22px);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0,0,0,.3);
+  line-height: 1.45;
+}
+.org-subtitle { font-size: clamp(11px, 3vw, 13px); color: rgba(255,255,255,.85); margin-top: 5px; line-height: 1.5; }
+.header-divider { margin-top: 10px; color: rgba(255,255,255,.6); font-size: 13px; letter-spacing: 5px; }
+
+/* MAIN */
+.main {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 14px 12px 40px;
+}
+
+/* CARDS */
+.section-card {
+  background: var(--warm-white);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 16px 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 10px rgba(255,107,0,.07);
+}
+.section-heading {
+  font-family: 'Noto Serif Tamil', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--crimson);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 9px;
+  margin-bottom: 14px;
+}
+
+/* FORM */
+.form-group { margin-bottom: 13px; }
+.form-group label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.req { color: var(--crimson); margin-left: 2px; }
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 12px;
+  border: 1.5px solid #FFD180;
+  border-radius: 10px;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 15px;   /* prevents iOS zoom (must be ≥16px workaround: 15px + no zoom meta) */
+  color: var(--text);
+  background: var(--warm-white);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--saffron);
+  box-shadow: 0 0 0 3px rgba(255,107,0,.12);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: #C4A882; font-size: 13px; }
+.form-group textarea { resize: vertical; min-height: 72px; line-height: 1.5; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 320px) { .form-row { grid-template-columns: 1fr; } }
+
+/* AMOUNT */
+.amount-box {
+  background: linear-gradient(135deg, #FFF3E0, #FFF8E1);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 16px 14px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.amount-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+.amount-badge {
+  display: inline-block;
+  background: var(--saffron);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 4px 14px;
+  margin: 6px 0;
+}
+.amount-note { font-size: 11px; color: var(--muted); }
+
+/* BUTTON */
+.pay-btn {
+  width: 100%;
+  padding: 15px 16px;
+  background: linear-gradient(135deg, #B71C1C, #FF6B00);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(255,107,0,.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform .12s;
+}
+.pay-btn:active { transform: scale(0.97); box-shadow: 0 2px 8px rgba(255,107,0,.3); }
+
+.secure-note {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 9px;
+}
+
+.error-msg {
+  background: #FFEBEE;
+  border: 1.5px solid #FFCDD2;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #C62828;
+  margin-bottom: 12px;
+  display: none;
+  line-height: 1.6;
+}
+.error-msg.show { display: block; }
+.omens { text-align: center; font-size: 12px; color: var(--muted); padding: 10px 0; }
+
+/* BILL */
+#bill-section { display: none; }
+#bill-section.visible { display: block; }
+
+.success-banner {
+  text-align: center;
+  padding: 16px;
+  margin-bottom: 14px;
+  background: var(--success-bg);
+  border-radius: 12px;
+  border: 1px solid #A5D6A7;
+  animation: slideIn .4s ease;
+}
+.success-banner .sicon { font-size: 28px; display: block; margin-bottom: 4px; animation: bounce .7s ease infinite alternate; display: inline-block; }
+.success-banner p { font-size: 15px; font-weight: 700; color: var(--success); margin-top: 6px; }
+
+.bill-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 2px solid var(--gold);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(255,107,0,.12);
+  animation: slideIn .4s ease;
+}
+.bill-top {
+  background: linear-gradient(135deg, #B71C1C 0%, #FF6B00 60%, #FFB300 100%);
+  padding: 18px 16px 14px;
+  text-align: center;
+  color: #fff;
+}
+.bill-top .bt { font-size: 30px; margin-bottom: 5px; }
+.bill-org {
+  font-family: 'Noto Serif Tamil', serif;
+  font-size: clamp(13px, 4vw, 16px);
+  font-weight: 700;
+  line-height: 1.45;
+  text-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+.bill-addr { font-size: 11px; opacity: .85; margin-top: 4px; }
+
+.bill-title-bar {
+  background: var(--gold);
+  text-align: center;
+  padding: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1A0A00;
+  letter-spacing: .5px;
+}
+
+.bill-body { padding: 14px 14px; }
+.bill-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 9px 0;
+  border-bottom: 1px dashed #FFD180;
+  gap: 8px;
+}
+.bill-row:last-child { border-bottom: none; }
+.bill-key { font-size: 12px; color: var(--muted); font-weight: 600; min-width: 100px; flex-shrink: 0; line-height: 1.5; }
+.bill-val { font-size: 13px; color: var(--text); text-align: right; font-weight: 500; line-height: 1.5; word-break: break-word; max-width: 200px; }
+
+.bill-amount-box {
+  background: linear-gradient(135deg,#FFF3E0,#FFF8E1);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 12px 0;
+  text-align: center;
+  border: 1.5px solid var(--gold);
+}
+.bill-amount-label { font-size: 12px; color: var(--muted); }
+.bill-amount-val { font-family:'Noto Serif Tamil',serif; font-size: 20px; font-weight: 900; color: var(--saffron); margin: 4px 0; }
+.bill-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--success-bg);
+  color: var(--success);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.bill-footer {
+  background: linear-gradient(135deg,#FFF3E0,#FFF8E1);
+  border-top: 2px dashed var(--gold);
+  padding: 14px 16px;
+  text-align: center;
+}
+.bill-footer .thanks {
+  font-family: 'Noto Serif Tamil', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--crimson);
+  margin-bottom: 6px;
+}
+.bill-footer p { font-size: 11px; color: var(--muted); line-height: 1.8; }
+
+.print-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #2E7D32, #43A047);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.print-btn:active { transform: scale(0.97); }
+
+.new-btn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  color: var(--saffron);
+  border: 2px solid var(--saffron);
+  border-radius: 10px;
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.new-btn:active { background: rgba(255,107,0,.06); }
+
+@keyframes slideIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+@keyframes bounce { from { transform:translateY(0); } to { transform:translateY(-5px); } }
+
+@media print {
+  body { background:#fff; }
+  #form-section, .print-btn, .new-btn, .header, .success-banner { display:none !important; }
+  #bill-section { display:block !important; }
+  .bill-card { box-shadow:none; border:1px solid #ccc; }
+  .main { padding:0; max-width:100%; }
+}
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  .main { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="temple-icon">🛕</div>
+    <div class="org-title">இளைஞர் அணி<br>ஸ்ரீ பொன்னர் சங்கர் கோவில்</div>
+    <div class="org-subtitle">வீடு, தெற்கு தெரு, இராசிபுரம்</div>
+    <div class="header-divider">✦ ✦ ✦</div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- FORM -->
+  <div id="form-section">
+    <div class="section-card">
+      <div class="section-heading">📋 பதிவு விவரங்கள்</div>
+      <div id="error-box" class="error-msg">⚠️ அனைத்து கட்டாய விவரங்களையும் சரியாக நிரப்பவும்.</div>
+
+      <div class="form-group">
+        <label>உங்கள் பெயர் <span class="req">*</span></label>
+        <input type="text" id="name" placeholder="முழு பெயர்" autocomplete="name" inputmode="text">
+      </div>
+      <div class="form-group">
+        <label>தந்தையார் பெயர் <span class="req">*</span></label>
+        <input type="text" id="father" placeholder="தந்தையின் பெயர்" inputmode="text">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>பிறந்த தேதி <span class="req">*</span></label>
+          <input type="date" id="dob" max="2015-12-31">
+        </div>
+        <div class="form-group">
+          <label>கைபேசி எண் <span class="req">*</span></label>
+          <input type="tel" id="mobile" placeholder="9XXXXXXXXX" maxlength="10" inputmode="numeric" pattern="[0-9]*" autocomplete="tel">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>முழு முகவரி <span class="req">*</span></label>
+        <textarea id="address" placeholder="வீட்டு எண், தெரு, ஊர் பெயர்..." autocomplete="street-address"></textarea>
+      </div>
+      <div class="form-group">
+        <label>அஞ்சல் குறியீடு (PIN) <span class="req">*</span></label>
+        <input type="text" id="pincode" placeholder="6 இலக்க PIN" maxlength="6" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code">
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-heading">💳 கட்டண விவரம்</div>
+      <div class="amount-box">
+        <div class="amount-label">கட்டண முறை</div>
+        <div class="amount-badge">Razorpay — பாதுகாப்பான கட்டணம்</div>
+        <div class="amount-note">கீழே உள்ள பட்டனை அழுத்தி கட்டணம் செய்யுங்கள்</div>
+      </div>
+      <button class="pay-btn" onclick="proceedPayment()">
+        🙏&nbsp;இப்போது கட்டணம் செலுத்துங்கள்
+      </button>
+      <div class="secure-note">🔒 100% பாதுகாப்பான கட்டணம் | Razorpay</div>
+    </div>
+    <div class="omens">இளைஞர் அணி,ஸ்ரீ பொன்னர் சங்கர் கோவில் வீடு,தெற்கு தெரு, இராசிபுரம்</div>
+  </div>
+
+  <!-- BILL -->
+  <div id="bill-section">
+    <div class="success-banner">
+      <span class="sicon">🎉</span>
+      <p>கட்டணம் வெற்றிகரமாக பெறப்பட்டது!</p>
+    </div>
+
+    <div class="bill-card">
+      <div class="bill-top">
+        <div class="bt"></div>
+        <div class="bill-org">இளைஞர் அணி<br>ஸ்ரீ பொன்னர் சங்கர் கோவில் வீடு</div>
+        <div class="bill-addr"> தெற்கு தெரு, இராசிபுரம்</div>
+      </div>
+      <div class="bill-title-bar">✦ பணம் செலுத்திய ரசீது ✦</div>
+
+      <div class="bill-body">
+        <div class="bill-row"><div class="bill-key">ரசீது எண்</div><div class="bill-val" id="b-receipt">—</div></div>
+        <div class="bill-row"><div class="bill-key">தேதி &amp; நேரம்</div><div class="bill-val" id="b-date">—</div></div>
+        <div class="bill-row"><div class="bill-key">பெயர்</div><div class="bill-val" id="b-name">—</div></div>
+        <div class="bill-row"><div class="bill-key">தந்தையார் பெயர்</div><div class="bill-val" id="b-father">—</div></div>
+        <div class="bill-row"><div class="bill-key">பிறந்த தேதி</div><div class="bill-val" id="b-dob">—</div></div>
+        <div class="bill-row"><div class="bill-key">கைபேசி எண்</div><div class="bill-val" id="b-mobile">—</div></div>
+        <div class="bill-row"><div class="bill-key">முகவரி</div><div class="bill-val" id="b-address">—</div></div>
+        <div class="bill-row"><div class="bill-key">அஞ்சல் குறியீடு</div><div class="bill-val" id="b-pin">—</div></div>
+
+        <div class="bill-amount-box">
+          <div class="bill-amount-label">கட்டண நிலை</div>
+          <div class="bill-amount-val">Razorpay மூலம்</div>
+          <div><span class="bill-status">✅ கட்டணம் பெறப்பட்டது</span></div>
+        </div>
+      </div>
+
+      <div class="bill-footer">
+        <div class="thanks">🙏 நன்றி! இளைஞர் அணிக்கு வரவேற்கிறோம்!</div>
+        <p>இந்த ரசீதை பாதுகாப்பாக வைத்திருங்கள்.<br>
+           ஸ்ரீ பொன்னர் சங்கர் கோவில் இளைஞர் அணி, இராசிபுரம்</p>
+      </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">🖨️&nbsp;ரசீதை பிரிண்ட் செய்யுங்கள்</button>
+    <button class="new-btn" onclick="resetForm()">🔄 புதிய பதிவு</button>
+  </div>
+
+</div>
+
+<script>
+function validate() {
+  const n = document.getElementById('name').value.trim();
+  const f = document.getElementById('father').value.trim();
+  const d = document.getElementById('dob').value;
+  const m = document.getElementById('mobile').value.trim();
+  const a = document.getElementById('address').value.trim();
+  const p = document.getElementById('pincode').value.trim();
+  if (!n||!f||!d||!m||!a||!p) return false;
+  if (!/^\d{10}$/.test(m)) return false;
+  if (!/^\d{6}$/.test(p)) return false;
+  return true;
+}
+
+function formatDate(s) {
+  if (!s) return '';
+  const [y,mo,d] = s.split('-');
+  const months = ['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'];
+  return d + ' ' + months[parseInt(mo)-1] + ' ' + y;
+}
+
+function genReceipt() {
+  const n = new Date();
+  return 'PSK' + String(n.getFullYear()).slice(-2) + String(n.getMonth()+1).padStart(2,'0') + String(n.getDate()).padStart(2,'0') + String(Math.floor(Math.random()*9000)+1000);
+}
+
+function proceedPayment() {
+  const err = document.getElementById('error-box');
+  if (!validate()) { err.classList.add('show'); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  err.classList.remove('show');
+  const data = {
+    name: document.getElementById('name').value.trim(),
+    father: document.getElementById('father').value.trim(),
+    dob: document.getElementById('dob').value,
+    mobile: document.getElementById('mobile').value.trim(),
+    address: document.getElementById('address').value.trim(),
+    pin: document.getElementById('pincode').value.trim()
+  };
+  sessionStorage.setItem('payData', JSON.stringify(data));
+  window.open('https://rzp.io/rzp/ENU2fJSL', '_blank');
+  setTimeout(() => {
+    if (confirm('💳 கட்டணம் செய்து முடித்தீர்களா?\n\n"OK" அழுத்தி ரசீது பெறுங்கள்.')) showBill(data);
+  }, 2000);
+}
+
+function showBill(data) {
+  document.getElementById('form-section').style.display = 'none';
+  document.getElementById('bill-section').classList.add('visible');
+  const now = new Date();
+  const months = ['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்'];
+  const h = now.getHours(), mins = String(now.getMinutes()).padStart(2,'0'), ampm = h>=12?'PM':'AM', h12 = h%12||12;
+  const timeStr = now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear()+', '+h12+':'+mins+' '+ampm;
+  document.getElementById('b-receipt').textContent = genReceipt();
+  document.getElementById('b-date').textContent = timeStr;
+  document.getElementById('b-name').textContent = data.name;
+  document.getElementById('b-father').textContent = data.father;
+  document.getElementById('b-dob').textContent = formatDate(data.dob);
+  document.getElementById('b-mobile').textContent = '+91 ' + data.mobile;
+  document.getElementById('b-address').textContent = data.address;
+  document.getElementById('b-pin').textContent = data.pin;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function resetForm() {
+  document.getElementById('form-section').style.display = 'block';
+  document.getElementById('bill-section').classList.remove('visible');
+  ['name','father','dob','mobile','address','pincode'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('error-box').classList.remove('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
